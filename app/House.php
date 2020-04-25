@@ -17,6 +17,6 @@ class House extends Model {
 
 	//belongs to a car
 	public function car() {
-		return $this->belongsTo('App\Car');
+		return $this->hasOne('App\Car');
 	}
 }
