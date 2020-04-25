@@ -19,4 +19,10 @@ class Street extends Model {
 	public function houses() {
 		$this->hasMany('\App\House');
 	}
+
+	//get all people in a street
+	public function people() {
+
+		return $this->hasManyThrough('\App\People', '\App\House', 'street_id', 'house_id');
+	}
 }

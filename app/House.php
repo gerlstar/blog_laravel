@@ -10,6 +10,11 @@ class House extends Model {
 		return $this->belongsTo('App\Street');
 	}
 
+	//Get all people in this house
+	public function people() {
+		return $this->hasMany('App\People');
+	}
+
 	//belongs to a car
 	public function car() {
 		return $this->belongsTo('App\Car');
