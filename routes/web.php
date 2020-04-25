@@ -22,4 +22,6 @@ Route::get('about', function(){
 	return view('about');
 });
 
-Route::get('', 'CitiesController@home');
+// Route::get('', 'CitiesController@home');
+
+// Route::get('city/{id}', 'CitiesController@show');

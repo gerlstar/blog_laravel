@@ -11,8 +11,6 @@ class City extends Model
         return $this->hasMany('App\Street');
     }
 
-   
-
     public function show($id)
     {
         return view('city.id', ['city' => City::findOrFail($id)]);
