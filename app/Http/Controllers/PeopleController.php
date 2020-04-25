@@ -9,7 +9,7 @@ class PeopleController extends Controller {
 	private $housesTblName = 'houses';
 	private $houseCarTblName = 'house_car';
 
-	public function getPeopleByStreetHouse() {
+	public function getPeopleByStreetHouse($street_house) {
 
 	}
 	/**
