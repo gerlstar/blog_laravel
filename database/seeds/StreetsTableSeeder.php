@@ -14,27 +14,27 @@ class StreetsTableSeeder extends Seeder
         //
         //
         DB::table('streets')->insert([
-            'name' => '444 broadview',
+            'name' => 'broadview',
             'city_id' => 2
         ]);
         DB::table('streets')->insert([
-            'name' => '211 broadview',
+            'name' => 'mcleod',
             'city_id' => 1
         ]);
         DB::table('streets')->insert([
-            'name' => '9 marx road',
+            'name' => 'marx road',
             'city_id' => 3
         ]);
         DB::table('streets')->insert([
-            'name' => '23 marx road',
+            'name' => 'york st',
             'city_id' => 2
         ]);
         DB::table('streets')->insert([
-            'name' => '52 catalina dr',
+            'name' => 'simona ave',
             'city_id' => 1
         ]);
         DB::table('streets')->insert([
-            'name' => '12 catalina dr',
+            'name' => 'montclair crescent',
             'city_id' => 1
         ]);
     }
