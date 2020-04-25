@@ -15,7 +15,7 @@ class CreatePeopleTable extends Migration {
 			$table->increments('id');
 			$table->string('name');
 			$table->boolean('is_car_owner');
-
+			$table->integer('age')->unsigned();
 			$table->integer('house_id')->unsigned();
 			$table->foreign('house_id')->references('id')->on('houses');
 
