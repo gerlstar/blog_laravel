@@ -68,11 +68,15 @@ Route::get('/v1/street/{street_id}/people', 'StreetsController@getPeople');
 
 Route::get('/v1/street/{street_id}/houses', 'StreetsController@getHouseByStreetId');
 
-Route::get('/v1/street/{street_id}/house_with_car', 'StreetsController@getHouseWithCarByStreetId');
+Route::get('/v1/street/{street_id}/house-with-car', 'StreetsController@getHouseWithCarByStreetId');
 
 Route::get('/v1/street/{street_name}/cars', 'StreetsController@getCarsByStreetName');
 
 /****** END STREET  API ********/
+
+/****** CAR API ********/
+Route::get('/v1/car/{license}/people-owner', 'CarController@getPeopleOwnerByLicense');
+/****** END OF CAR API ******/
 
 // Route::apiResource('cities', 'CitiesController');
 // Route::post('books/{book}/ratings', 'RatingController@store');
