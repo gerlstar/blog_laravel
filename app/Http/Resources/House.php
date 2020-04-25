@@ -16,7 +16,7 @@ class House extends JsonResource {
 			'id' => $this->id,
 			'number' => $this->number,
 			'street_id' => $this->street_id,
-			'car_id' => $this->car_id,
+			'has_car' => $this->has_car,
 		];
 	}
 }
