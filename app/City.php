@@ -12,6 +12,7 @@ class City extends Model {
 
 	//get all houses in a city
 	public function houses() {
+
 		return $this->hasManyThrough('\App\House', '\App\Street', 'city_id', 'street_id');
 	}
 

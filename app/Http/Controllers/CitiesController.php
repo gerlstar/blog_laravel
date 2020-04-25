@@ -2,40 +2,75 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\City;
 use App\Http\Resources\City as CityResource;
+use App\Http\Resources\House as HouseResource;
+use App\Http\Resources\Street as StreetResource;
+use Illuminate\Http\Request;
 
-class CitiesController extends Controller
-{
-    //
-    public function home(){
-    	return 'this is homdsgasdgae';
-    }
+class CitiesController extends Controller {
+	//
+	public function home() {
+		return 'this is homdsgasdgae';
+	}
 
-    /**
-     * Get a city given an id
-     */
-    public function get(Request $request, $id) {
-    	$city = City::find($id);
+	public function testResource($id) {
+		return new CityResource(City::find($id));
+	}
 
-        if (is_null($city)) {
-            return $this->sendError('Product not found.');
-        }
+	public function testResource2() {
+		return CityResource::collection(City::all());
+	}
 
-        return $this->sendResponse(new CityResource($city), 'city retrieved successfully.');
-    }
+	public function getHouses($id) {
 
-    /**
-     * Get all cities
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-        $cities = City::all();
+		$houses = City::find($id)->houses;
+		return HouseResource::collection($houses);
+		// return view('team.show', compact('goals'));
 
-        return $this->sendResponse($cities->toArray(), 'cities retrieved successfully.');
-    }
+	}
+
+	public function getStreetsByCityId($id) {
+		$streets = City::find($id)->streets;
+
+		//return json format of the response
+		// return response()->json($streets, 200);
+
+		//return data using StreetResource
+		return StreetResource::collection($streets);
+		// return $this->sendResponse($streets, 'streets retrieved successfully.');
+	}
+
+	/**
+	 * Get a city given an id
+	 */
+	public function get(Request $request, $id) {
+		$city = City::find($id);
+
+		if (is_null($city)) {
+			return $this->sendError('Product not found.');
+		}
+
+		return $this->sendResponse(new CityResource($city), 'city retrieved successfully.');
+	}
+
+	/**
+	 * $streets = App\City::find(1)->streets;
+
+	foreach ($streets as $street) {
+	//
+	}
+	 */
+
+	/**
+	 * Get all cities
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function index() {
+		$cities = City::all();
+
+		return $this->sendResponse($cities->toArray(), 'cities retrieved successfully.');
+	}
 
 }
