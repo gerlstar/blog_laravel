@@ -44,6 +44,7 @@ class CitiesController extends Controller {
 			array_push($house_ids, $value['id']);
 		}
 
+		//fetch all people where the house_id FK is the $house_ids array
 		$people = People::whereIn('house_id', $house_ids)->get();
 
 		return PeopleResource::collection($people);
