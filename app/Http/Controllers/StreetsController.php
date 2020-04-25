@@ -8,6 +8,18 @@ use Illuminate\Http\Request;
 class StreetsController extends Controller {
 
 	/**
+	 * Get people in a street
+	 */
+	public function getPeople($id) {
+
+		$people = Street::find($id)->people;
+		// return HouseResource::collection($houses)
+		//return json format of the response
+		return response()->json($people, 200);
+
+	}
+
+	/**
 	 * Display a listing of the resource.
 	 *
 	 * @return \Illuminate\Http\Response

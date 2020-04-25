@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use App\City;
 use App\Http\Resources\City as CityResource;
-use App\Http\Resources\House as HouseResource;
+use App\Http\Resources\People as PeopleResource;
 use App\Http\Resources\Street as StreetResource;
+use App\People;
 use Illuminate\Http\Request;
 
 class CitiesController extends Controller {
@@ -25,9 +26,27 @@ class CitiesController extends Controller {
 	public function getHouses($id) {
 
 		$houses = City::find($id)->houses;
-		return HouseResource::collection($houses);
+		// return HouseResource::collection($houses);
+		//return json format of the response
+		return response()->json($houses, 200);
 		// return view('team.show', compact('goals'));
 
+	}
+
+	/**
+	 * Get all people in a city, given the city id
+	 */
+	public function getPeople($id) {
+		$houses = City::find($id)->houses;
+		$house_ids = [];
+
+		foreach ($houses as $key => $value) {
+			array_push($house_ids, $value['id']);
+		}
+
+		$people = People::whereIn('house_id', $house_ids)->get();
+
+		return PeopleResource::collection($people);
 	}
 
 	public function getStreetsByCityId($id) {
