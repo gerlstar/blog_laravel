@@ -13,11 +13,17 @@ class Street extends Model {
 		return $this->belongsTo('App\City');
 	}
 
+	//get all cars in a street
+	// public function cars() {
+
+	// 	return $this->hasManyThrough('\App\Car', '\App\House', 'street_id', 'house_id');
+	// }
+
 	/**
 	 * Get the houses in a street
 	 */
 	public function houses() {
-		$this->hasMany('\App\House');
+		return $this->hasMany('\App\House');
 	}
 
 	//get all people in a street
