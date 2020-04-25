@@ -8,8 +8,14 @@ use App\Http\Resources\People as PeopleResource;
 use App\Http\Resources\Street as StreetResource;
 use App\People;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CitiesController extends Controller {
+
+	private $tableName = 'cities';
+	private $housesTblName = 'houses';
+	private $houseCarTblName = 'house_car';
+
 	//
 	public function home() {
 		return 'this is homdsgasdgae';
@@ -38,6 +44,24 @@ class CitiesController extends Controller {
 	 */
 	public function getPeople($id) {
 		$houses = City::find($id)->houses;
+		$house_ids = [];
+
+		foreach ($houses as $key => $value) {
+			array_push($house_ids, $value['id']);
+		}
+
+		//fetch all people where the house_id FK is the $house_ids array
+		$people = People::whereIn('house_id', $house_ids)->get();
+
+		return PeopleResource::collection($people);
+	}
+
+	public function getPeopleByCityName($city_name) {
+		$city_id = DB::table($this->tableName)
+			->where('name', '=', $city_name)
+			->value('id');
+
+		$houses = City::find($city_id)->houses;
 		$house_ids = [];
 
 		foreach ($houses as $key => $value) {

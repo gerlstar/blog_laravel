@@ -49,9 +49,13 @@ Route::get('/v1/cities/{city_id}/streets', 'CitiesController@getStreetsByCityId'
 //api to get all houses in a city_id
 Route::get('/v1/cities/{city_id}/houses', 'CitiesController@getHouses');
 
-Route::get('/v1/city/{id}', 'CitiesController@get');
+//api to get all people in a city_id
+// Route::get('/v1/cities/{city_id}/peoples', 'CitiesController@getPeople');
 
-Route::apiResource('/v1/streets', 'StreetsController');
+//api to get all people given a city name
+Route::get('/v1/cities/{city_name}/peoples', 'CitiesController@getPeopleByCityName');
+
+Route::get('/v1/city/{id}', 'CitiesController@get');
 
 Route::get('/v1/testResource/{id}', 'CitiesController@testResource');
 
@@ -59,6 +63,15 @@ Route::get('/v1/testResource2', 'CitiesController@testResource2');
 
 /******** STREET API ********/
 Route::apiResource('/v1/streets', 'StreetsController');
+
+Route::get('/v1/street/{street_id}/people', 'StreetsController@getPeople');
+
+Route::get('/v1/street/{street_id}/houses', 'StreetsController@getHouseByStreetId');
+
+Route::get('/v1/street/{street_id}/house_with_car', 'StreetsController@getHouseWithCarByStreetId');
+
+Route::get('/v1/street/{street_name}/cars', 'StreetsController@getCarsByStreetName');
+
 /****** END STREET  API ********/
 
 // Route::apiResource('cities', 'CitiesController');
