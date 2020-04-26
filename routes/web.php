@@ -20,7 +20,7 @@ Route::get('/', 'CitiesController@home');
 
 Route::get('street', 'StreetsController@home');
 
-Route::get('ajax', 'AjaxController@view');
+Route::get('cars', 'CarController@home');
 Route::post('ajax', 'AjaxController@send_http_request')->name('ajaxRequest.post');
 
 // Route::get('', 'CitiesController@home');

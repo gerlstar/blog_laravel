@@ -11,6 +11,11 @@ class CarController extends Controller {
 	private $housesTblName = 'houses';
 	private $houseCarTblName = 'house_car';
 
+	public function home() {
+
+		return view('pages.car');
+	}
+
 	public function getPeopleOwnerByLicense($license) {
 		//get the single car with $license
 		$car_id = Car::where('license_plate', '=', $license)->value('id');

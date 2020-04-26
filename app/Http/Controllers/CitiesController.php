@@ -101,11 +101,6 @@ class CitiesController extends Controller {
 	}
 	 */
 
-	/**
-	 * Get all cities
-	 *
-	 * @return \Illuminate\Http\Response
-	 */
 	public function home() {
 		$cities = City::all();
 		$selectedCity = City::first()->name;
