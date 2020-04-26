@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -11,16 +10,20 @@ use Illuminate\Support\Facades\Route;
 | routes are loaded by the RouteServiceProvider within a group which
 | contains the "web" middleware group. Now create something great!
 |
-*/
+ */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+// 	$cities = City::all();
+// 	return view('welcome', ['cities' => $cities]);
+// });
+Route::get('/', 'CitiesController@index');
 
-
-Route::get('about', function(){
+Route::get('about', function () {
 	return view('about');
 });
+
+Route::get('ajax', 'AjaxController@view');
+Route::post('ajax', 'AjaxController@send_http_request')->name('ajaxRequest.post');
 
 // Route::get('', 'CitiesController@home');
 

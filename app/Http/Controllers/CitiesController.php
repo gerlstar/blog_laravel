@@ -113,8 +113,11 @@ class CitiesController extends Controller {
 	 */
 	public function index() {
 		$cities = City::all();
-
-		return $this->sendResponse($cities->toArray(), 'cities retrieved successfully.');
+		$selectedCity = City::first()->name;
+		// dd($selectedCity);
+		// return $cities;
+		// return view('welcome', ['cities' => $cities]);
+		return view('welcome', compact('cities', 'selectedCity'));
 	}
 
 }
