@@ -25,10 +25,34 @@ $(document).ready(function() {
 		});
 	});
 
+
+
 	/**** CAR SUBMIT *****/
+	$( "#streets" ).change(function( e ) {
+	
+	  e.preventDefault();
+	  var str = "";
+		str = $("#streets option:selected").val();
+	  $("ul#car_results").html("");
+
+	  $.get(prepend + "street/" + str + "/cars", function(res) {
+			console.info(res.data);
+			var cars = res.data;
+			if (cars.length > 0) {
+				cars.forEach(function(car) {
+					$("ul#car_results").append("<p>" + car.brand + " " + car.color + " " + car.license_plate +  "</p>");
+				});
+			} else {
+				$("ul#car_results").append("<p>No results.</p>");
+			}
+
+		});
+
+	});
+
 	
 	$( "#car_form" ).submit(function( e ) {
-	 alert('xxx')
+	
 	  e.preventDefault();
 	  var license = $("input[name=license]").val();
 	  $("ul#display_owners").html("");
