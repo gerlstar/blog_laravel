@@ -12,17 +12,10 @@ use Illuminate\Support\Facades\Route;
 |
  */
 
-// Route::get('/', function () {
-// 	$cities = City::all();
-// 	return view('welcome', ['cities' => $cities]);
-// });
 Route::get('/', 'CitiesController@home');
 
 Route::get('street', 'StreetsController@home');
 
 Route::get('cars', 'CarController@home');
-Route::post('ajax', 'AjaxController@send_http_request')->name('ajaxRequest.post');
 
-// Route::get('', 'CitiesController@home');
-
-// Route::get('city/{id}', 'CitiesController@show');
+Route::get('people', 'PeopleController@home');

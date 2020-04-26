@@ -5,7 +5,7 @@
             <li><a href="/">Home</a></li>
             <li><a href="/street">street</a></li>
             <li><a href="/cars">Car</a></li>
-            <li><a href="/house">House</a></li>
+            <li><a href="/people">People</a></li>
         </ul>
     </div>
 </div>

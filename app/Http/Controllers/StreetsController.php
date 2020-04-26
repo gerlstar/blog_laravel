@@ -13,6 +13,7 @@ class StreetsController extends Controller {
 	private $tableName = 'streets';
 	private $housesTblName = 'houses';
 	private $houseCarTblName = 'house_car';
+
 	/**
 	 * Get people in a street
 	 */

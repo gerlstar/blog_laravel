@@ -12,6 +12,11 @@ class PeopleController extends Controller {
 	private $housesTblName = 'houses';
 	private $houseCarTblName = 'house_car';
 
+	public function home() {
+
+		return view('pages.people');
+	}
+
 	public function getHouseStreetByPeople($people_name) {
 		$house_id = People::where('name', '=', $people_name)->value('house_id');
 
