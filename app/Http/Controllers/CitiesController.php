@@ -16,21 +16,18 @@ class CitiesController extends Controller {
 	private $housesTblName = 'houses';
 	private $houseCarTblName = 'house_car';
 
-	// public function testResource($id) {
-	// 	return new CityResource(City::find($id));
-	// }
+	public function home() {
+		$cities = City::all();
+		$selectedCity = City::first()->name;
 
-	// public function testResource2() {
-	// 	return CityResource::collection(City::all());
-	// }
+		return view('pages.cities', compact('cities', 'selectedCity'));
+	}
 
 	public function getHouses($id) {
 
 		$houses = City::find($id)->houses;
-		// return HouseResource::collection($houses);
-		//return json format of the response
+
 		return response()->json($houses, 200);
-		// return view('team.show', compact('goals'));
 
 	}
 
@@ -72,12 +69,8 @@ class CitiesController extends Controller {
 	public function getStreetsByCityId($id) {
 		$streets = City::find($id)->streets;
 
-		//return json format of the response
-		// return response()->json($streets, 200);
-
 		//return data using StreetResource
 		return StreetResource::collection($streets);
-		// return $this->sendResponse($streets, 'streets retrieved successfully.');
 	}
 
 	/**
@@ -87,25 +80,10 @@ class CitiesController extends Controller {
 		$city = City::find($id);
 
 		if (is_null($city)) {
-			return $this->sendError('Product not found.');
+			return $this->sendError('City not found.');
 		}
 
 		return $this->sendResponse(new CityResource($city), 'city retrieved successfully.');
-	}
-
-	/**
-	 * $streets = App\City::find(1)->streets;
-
-	foreach ($streets as $street) {
-	//
-	}
-	 */
-
-	public function home() {
-		$cities = City::all();
-		$selectedCity = City::first()->name;
-
-		return view('pages.cities', compact('cities', 'selectedCity'));
 	}
 
 }
