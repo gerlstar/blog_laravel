@@ -78,5 +78,9 @@ Route::get('/v1/street/{street_name}/cars', 'StreetsController@getCarsByStreetNa
 Route::get('/v1/car/{license}/people-owner', 'CarController@getPeopleOwnerByLicense');
 /****** END OF CAR API ******/
 
+/****** PEOPLE API ********/
+Route::get('/v1/people/{people_name}/house-street', 'PeopleController@getHouseStreetByPeople2');
+/****** END OF PEOPLE API ******/
+
 // Route::apiResource('cities', 'CitiesController');
 // Route::post('books/{book}/ratings', 'RatingController@store');

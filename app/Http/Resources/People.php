@@ -15,6 +15,7 @@ class People extends JsonResource {
 		return [
 			'id' => $this->id,
 			'name' => $this->name,
+
 			'is_car_owner' => $this->is_car_owner,
 			'house_id' => $this->house_id,
 

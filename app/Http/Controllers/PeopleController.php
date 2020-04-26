@@ -1,17 +1,49 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\House;
+use App\People;
+use App\Street;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PeopleController extends Controller {
 	private $tableName = 'people';
 	private $housesTblName = 'houses';
 	private $houseCarTblName = 'house_car';
 
-	public function getPeopleByStreetHouse($street_house) {
+	public function getHouseStreetByPeople($people_name) {
+		$house_id = People::where('name', '=', $people_name)->value('house_id');
+
+		$house_collection = House::where('id', '=', $house_id)->get();
+		$street_collection = Street::where('id', '=', $house_collection[0]->street_id)->get();
+
+		$house2 = $house_collection->toArray();
+		$streets = $street_collection->toArray();
+		$house = $house2[0];
+		$street = $streets[0];
+
+		return $this->sendResponse($house['number'] . ' ' . $street['name'], 'House number and street retrieved successfully.');
+	}
+
+	//Same as above but using joins
+	public function getHouseStreetByPeople2($people_name) {
+		$house_id = People::where('name', '=', $people_name)->value('house_id');
+
+		$streets = DB::table($this->housesTblName)
+			->join('people', 'houses.id', '=', 'people.house_id')
+		//add the street table attributes
+			->join('streets', 'houses.street_id', '=', 'streets.id')
+		//filter the results to only show where house_id = $house_id
+			->where('house_id', '=', $house_id) //works
+		//only send over these attributs to Front-end
+			->select('streets.name', 'houses.number')
+			->get();
+
+		return $this->sendResponse($streets[0], 'House number and street retrieved successfully.');
 
 	}
+
 	/**
 	 * Display a listing of the resource.
 	 *
