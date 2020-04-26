@@ -16,18 +16,13 @@ class CitiesController extends Controller {
 	private $housesTblName = 'houses';
 	private $houseCarTblName = 'house_car';
 
-	//
-	public function home() {
-		return 'this is homdsgasdgae';
-	}
+	// public function testResource($id) {
+	// 	return new CityResource(City::find($id));
+	// }
 
-	public function testResource($id) {
-		return new CityResource(City::find($id));
-	}
-
-	public function testResource2() {
-		return CityResource::collection(City::all());
-	}
+	// public function testResource2() {
+	// 	return CityResource::collection(City::all());
+	// }
 
 	public function getHouses($id) {
 
@@ -111,13 +106,11 @@ class CitiesController extends Controller {
 	 *
 	 * @return \Illuminate\Http\Response
 	 */
-	public function index() {
+	public function home() {
 		$cities = City::all();
 		$selectedCity = City::first()->name;
-		// dd($selectedCity);
-		// return $cities;
-		// return view('welcome', ['cities' => $cities]);
-		return view('welcome', compact('cities', 'selectedCity'));
+
+		return view('pages.cities', compact('cities', 'selectedCity'));
 	}
 
 }

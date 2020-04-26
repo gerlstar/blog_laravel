@@ -83,6 +83,12 @@ class StreetsController extends Controller {
 
 	}
 
+	public function home() {
+		$streets = Street::all();
+		$selectedStreet = Street::first()->name;
+
+		return view('pages.street', compact('streets', 'selectedStreet'));
+	}
 	/**
 	 * Display a listing of the resource.
 	 *

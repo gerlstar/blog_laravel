@@ -16,11 +16,9 @@ use Illuminate\Support\Facades\Route;
 // 	$cities = City::all();
 // 	return view('welcome', ['cities' => $cities]);
 // });
-Route::get('/', 'CitiesController@index');
+Route::get('/', 'CitiesController@home');
 
-Route::get('about', function () {
-	return view('about');
-});
+Route::get('street', 'StreetsController@home');
 
 Route::get('ajax', 'AjaxController@view');
 Route::post('ajax', 'AjaxController@send_http_request')->name('ajaxRequest.post');
