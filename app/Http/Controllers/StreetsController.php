@@ -20,7 +20,6 @@ class StreetsController extends Controller {
 	public function getPeople($id) {
 
 		$people = Street::find($id)->people;
-		// return HouseResource::collection($houses)
 		//return json format of the response
 		return response()->json($people, 200);
 
@@ -36,7 +35,6 @@ class StreetsController extends Controller {
 			return $item->has_car;
 		})->values();
 
-		// return HouseResource::collection($houses_has_car);
 		return $houses_has_car;
 
 	}
@@ -49,7 +47,6 @@ class StreetsController extends Controller {
 		// dd($streets);
 
 		$houses_has_car = DB::table($this->housesTblName)
-		// ->where('name', '=', $street_name)
 			->where('street_id', '=', $street_id)
 			->where(function ($query) {
 				$query->where('has_car', '=', 1);
