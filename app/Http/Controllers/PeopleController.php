@@ -34,19 +34,29 @@ class PeopleController extends Controller {
 	//Same as above but using joins
 	public function getHouseStreetByPeople2($people_name) {
 		$house_id = People::where('name', '=', $people_name)->value('house_id');
+		// dd($house_id);
+		// print_r($house_id);
+		// $results = {};
 
-		$streets = DB::table($this->housesTblName)
-			->join('people', 'houses.id', '=', 'people.house_id')
-		//add the street table attributes
-			->join('streets', 'houses.street_id', '=', 'streets.id')
-		//filter the results to only show where house_id = $house_id
-			->where('house_id', '=', $house_id) //works
-		//only send over these attributs to Front-end
-			->select('streets.name', 'houses.number')
-			->get();
+		if (is_null($house_id) === false) {
+			$streets = DB::table($this->housesTblName)
+				->join('people', 'houses.id', '=', 'people.house_id')
+			//add the street table attributes
+				->join('streets', 'houses.street_id', '=', 'streets.id')
+			//filter the results to only show where house_id = $house_id
+				->where('house_id', '=', $house_id) //works
+			//only send over these attributs to Front-end
+				->select('streets.name', 'houses.number')
+				->get();
 
-		return $this->sendResponse($streets[0], 'House number and street retrieved successfully.');
+			$results = $streets[0];
 
+		} else {
+			//just return an empty object
+			$results = (object) array();
+		}
+		// print_r($results);
+		return $this->sendResponse($results, 'House number and street retrieved successfully.');
 	}
 
 	/**

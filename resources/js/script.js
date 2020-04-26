@@ -1,6 +1,7 @@
 console.clear();
 
 $(document).ready(function() {
+	// alert('777')
 	var prepend = '/api/v1/';
 	
 	/***** CITY SUBMIT ****/
@@ -27,11 +28,11 @@ $(document).ready(function() {
 	/**** CAR SUBMIT *****/
 	
 	$( "#car_form" ).submit(function( e ) {
-	 
+	 alert('xxx')
 	  e.preventDefault();
 	  var license = $("input[name=license]").val();
 	  $("ul#display_owners").html("");
-	  
+
 	  $.get(prepend + "car/" + license + "/people-owner", function(res) {
 			console.info(res.data);
 			var people = res.data;
@@ -48,26 +49,30 @@ $(document).ready(function() {
 	});
 
 
-	$("#submit").click(function(e) {
-
-		e.preventDefault();
-
-		
-		var password = $("input[name=password]").val();
-		var email = $("input[name=email]").val();
-
-		$.ajax({
-			type: 'POST',
-			url: "{{ route('ajaxRequest.post') }}",
-			data: {
-				name: name,
-				password: password,
-				email: email
-			},
-			success: function(data) {
-				alert(data.success);
+	/**** HOUSE SUBMIT *****/
+	
+	$( "#search_house" ).submit(function( e ) {
+	 console.clear();
+	  e.preventDefault();
+	  var personsName = $("input[name=name]").val();
+	  $("#results").html("");
+	  
+	  	$.get(prepend + "people/" + personsName + "/house-street", function(res) {
+			
+			var data = res.data;
+			
+			if ( !jQuery.isEmptyObject(data) ) {
+				
+					$("#results").append("<p>" + data.number + ' ' +  data.name + "</p>");
+				
+			} else {
+				
+				$("#results").append("<p>No results.</p>");
 			}
+
 		});
 
 	});
+
+
 });

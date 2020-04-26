@@ -2,7 +2,7 @@
 @section('content')
 <h2 class="panel-heading">Search house by persons name</h2>
 <div>
-	 <form name="search_house" id="search_house" method="post">
+	 <form name="search_house" id="search_house" method="post" >
 	 	@csrf
 	 	@method('POST')
 	  <div class="form-group">
@@ -14,6 +14,6 @@
 	  <button type="submit" class="btn btn-primary" id="submit">Submit</button>
 	</form>
 </div>
-<ul id="display_resuls"></ul>
 
+<div id="results"></div>
 @stop
